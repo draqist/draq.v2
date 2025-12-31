@@ -6,45 +6,45 @@
 }
 
 :root {
-  /* Warm Paper Tone */
-  --bg-paper: #f4f1ea; 
-  /* Deep Ink Blue (Softer than black) */
-  --ink-primary: #1a1f2c; 
-  /* Faded Ink for subtitles */
-  --ink-secondary: #5d6679; 
-  /* A "Highlighter" or "Red Pen" accent */
-  --accent-clay: #b54536; 
-  --bg-color: #f3f3f3; /* A very light grey/off-white */
-  --text-main: #121212; /* Sharp Black */
-  --text-muted: #888888;
-  --accent: #2c2c2c;
+  /* IRANIAN BRICK PALETTE */
+  --bg-color: #e8e6e1; /* Warmed Drafting Paper */
+  --brick-red: #b35438; /* The Accent (Clay/Brick) */
+  --charcoal: #2a2a2a; /* Softer Black for text */
+  --mortar-grey: #8c8c8c; /* For structural lines */
+  --sun-gold: #d4a024; /* For "Bursts" of ideas */
+
+  --font-cabinet: var(--font-cabinet);
+  --font-space: var(--font-space);
 }
 
 body {
-  background: var(--bg-color);
-  /* background-color: var(--bg-color); */
-  color: var(--text-main);
-  overflow-x: hidden;
-  font-family: var(--font-space), var(--font-cabinet);
+  background-color: var(--bg-color);
+  color: var(--charcoal);
+  font-family: var(--font-cabinet);
 }
 
-/* --- THE PAPER TEXTURE --- */
-/* This adds a subtle, static grain that makes the screen feel like cardstock */
-/* .paper-texture {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+/* THE "ARCHITECT" GRID */
+/* A subtle background grid that looks like blueprints */
+.blueprint-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: 
+    linear-gradient(to right, rgba(140, 140, 140, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 140, 140, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
   pointer-events: none;
-  z-index: 50;
-  opacity: 0.4;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-} */
+  backdrop-filter: blur(1px);
+  max-height: 100vh;
+}
 
-/* Selection Highlight (Looks like a marker) */
-::selection {
-  background: rgba(181, 69, 54, 0.2); /* Clay Red */
-  color: var(--ink-primary);
+/* "BURSTS" ANIMATION (For the creative ideas) */
+@keyframes sun-flare {
+  0% { box-shadow: 0 0 0 0 rgba(212, 160, 36, 0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(212, 160, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 160, 36, 0); }
+}
+
+.burst-hover:hover {
+  animation: sun-flare 1s ease-out infinite;
 }

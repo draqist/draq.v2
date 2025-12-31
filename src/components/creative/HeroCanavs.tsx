@@ -33,7 +33,7 @@ export default function HeroCanvas() {
       ref={containerRef} 
       className="relative min-h-screen w-full flex flex-col justify-between pt-32 pb-12 px-4 md:px-8 overflow-hidden"
     >
-      
+      <div className='blueprint-grid' />
       {/* BACKGROUND ACCENT (Optional: Keeps it from feeling empty) */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-gray-200 rounded-full blur-[120px] opacity-40 -z-10 pointer-events-none" />
 

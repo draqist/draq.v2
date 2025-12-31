@@ -1,7 +1,9 @@
 
+import SelectedWork from '@/components/concepts/Work'
 import HeroCanvas from '@/components/creative/HeroCanavs'
+import Manifesto from '@/components/creative/Manifesto'
 import InkCursor from '@/components/InkCursor'
-import WorkSection from '@/components/ui/WorkSection'
+import AudioDock from '@/components/new/AudioPlayer'
 
 export default function Home() {
   return (
@@ -13,8 +15,13 @@ export default function Home() {
       {/* Content */}
       {/* <Hero /> */}
       <HeroCanvas />
-      <WorkSection />
-      
+      <Manifesto />
+      {/* <ManifestoConcept1/>
+      <ManifestoConcept2 /> */}
+      {/* <ManifestoConcept3 /> */}
+      {/* <WorkSection /> */}
+      <AudioDock />
+      <SelectedWork />
       {/* Just to show the page scroll capability for now */}
       <div className="h-[50vh] w-full" /> 
     </main>
